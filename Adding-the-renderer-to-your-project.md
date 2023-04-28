@@ -23,4 +23,7 @@ let AincClient = await require("TODO: URL HERE");
 let client = new AincClient.GolfRendererClient(...);
 ```
 
+## Creating a client
+
+TODO: explain `new AincClient.GolfRendererClient(...);`
 
