@@ -1,31 +1,43 @@
-# Listening for Renderer Events
+## Creating an event handler
+
+When [creating a client]() you need to pass in an `eventHandler`, the renderer will try and send this object events.
 
 ```typescript
-TODO:
+let client = await connect(frame, ORIGIN, eventhandler);
 ```
 
-Where `event` is a string specifying the event that was emitted, and `data` is any accompanying data to that event.
+The `eventHandler` can be any javascript object, the client will then call various methods on the object in response to various events occurring in the renderer's I-frame.
 
-## Mounting the callback function
-
+A very simple event handler that just listens to and logs some events from the renderer might be:
 
 ```typescript
-TODO:
+class EventHandler {
+    onRendererLoaded() {
+        console.log("Renderer successfully loaded",)
+    }
+    onModelLoaded() {
+        console.log("model loaded")
+    }
+    log(level: String, message: String) {
+        // level is lowercase info/warn/error
+        console[level](message)
+    }
+}
 ```
 
 ## Events
 
-Currently there are 3 action, and 3 logging events.
+Currently there are 4 events that occur in the renderer
 
-### Renderer Loaded `(event: "renderer_loaded", data: undefined)`
+### Renderer Loaded `onRendererLoaded()`
 
 Indicates the renderer is loaded and ready to receive commands
 
-### Model Loaded `(event: "model_loaded", data: undefined)`
+### Model Loaded `onModelLoaded()`
 
 Indicates the model sent by a **[load event](https://github.com/AI-NC/web-renderer/wiki/Renderer-Commands#loadgolf-uint8array-void)** has finished loading, and it is now possible to send model specific commands
 
-### Face and Edge Selection `(event: "on_select", data: { target?: String, selected: String[] })`
+### Face and Edge Selection `onSelectionChanged( event: { target?: String, selected: String[] })`
 
 This event is emitted every time a user selects a face or edge, or clicks off the model to clear their selection.
 
@@ -33,12 +45,20 @@ This event is emitted every time a user selects a face or edge, or clicks off th
 
 `selected` - is an array of all the currently selected faces and edges, or is empty if none are selected.
 
-### Logging events
+### Logging events `log(level: String, message: String)`
 
-Logging events are for the renderer to provide operational feedback to your JS/TS application. The data is a string containing the information.
+There are various logging levels depending on the message:
 
-`(event: "Info", data: String )` - The renderer has information to log, primarily helpful in development.
+`info` - The renderer has information to log, primarily helpful in development.
 
-`(event: "Warning", data: String )` - The renderer has run into a recoverable problem and will continue.
+`warn` - The renderer has run into a recoverable problem and will continue.
 
-`(event: "Error", data: String )` - The renderer has run into an un-recoverable problem.
+`error` - The renderer has run into an un-recoverable problem.
+
+As these error names match the methods of console it is possible to log all logging events at their apropriate level using:
+
+```typescript
+log(level: String, message: String) {
+    console[level](message);
+ }
+```
