@@ -29,15 +29,15 @@ class EventHandler {
 
 Currently there are 4 events that occur in the renderer
 
-### Renderer Loaded `onRendererLoaded()`
+### `onRendererLoaded()`
 
 Indicates the renderer is loaded and ready to receive commands
 
-### Model Loaded `onModelLoaded()`
+### `onModelLoaded()`
 
 Indicates the model sent by a **[load event](https://github.com/AI-NC/web-renderer/wiki/Renderer-Commands#loadgolf-uint8array-void)** has finished loading, and it is now possible to send model specific commands
 
-### Face and Edge Selection `onSelectionChanged( event: { target?: String, selected: String[] })`
+### `onSelectionChanged( event: { target?: String, selected: String[] })`
 
 This event is emitted every time a user selects a face or edge, or clicks off the model to clear their selection.
 
@@ -45,7 +45,7 @@ This event is emitted every time a user selects a face or edge, or clicks off th
 
 `selected` - is an array of all the currently selected faces and edges, or is empty if none are selected.
 
-### Logging events `log(level: String, message: String)`
+### `log(level: String, message: String)`
 
 There are various logging levels depending on the message:
 
