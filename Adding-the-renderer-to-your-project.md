@@ -25,5 +25,28 @@ let client = new AincClient.GolfRendererClient(...);
 
 ## Creating a client
 
-TODO: explain `new AincClient.GolfRendererClient(...);`
+To initialise a new renderer, create a new `GolfRendererClient` object:
+
+```typescript
+let client = new GolfRendererClient(iframe, handler, debug);
+```
+
+### iframe: `HTMLIFrameElement`
+
+The first argument is the dom element of the IFrame that is targeting `Other URL here`:
+
+```html
+<iframe style={{ width: "100%", height: "100%" }} frameBorder="0" src="http://localhost:8000/"></iframe>
+```
+
+**NOTE:** the source url of the iframe is different from the source of the client module.
+
+### handler `EventHandler`
+
+A JavaScript object that will recieve any events originating from the renderer. See [Renderer Events for more info on the requirements of this object](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Events).
+
+### debug `boolean`
+
+Should the renderer print debug info. Highly recommended in development.
+
 
