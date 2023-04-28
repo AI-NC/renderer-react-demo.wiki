@@ -13,14 +13,13 @@ A very simple event handler that just listens to and logs some events from the r
 ```typescript
 class EventHandler {
     onRendererLoaded() {
-        console.log("Renderer successfully loaded",)
+        console.log("Renderer successfully loaded");
     }
     onModelLoaded() {
-        console.log("model loaded")
+        console.log("model loaded");
     }
-    log(level: String, message: String) {
-        // level is lowercase info/warn/error
-        console[level](message)
+    log(level: "info"|"warn"|"error", message: String) {
+        console[level](message);
     }
 }
 ```
