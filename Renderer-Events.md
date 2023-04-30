@@ -1,6 +1,6 @@
 ## Creating an event handler
 
-When [creating a client]() you need to pass in an `eventHandler`, the renderer will try and send this object events.
+When [creating a client](https://github.com/AI-NC/renderer-react-demo/wiki/Adding-the-renderer-to-your-project#creating-a-client) you need to pass in an `eventHandler`, the renderer will try and send this object events.
 
 ```typescript
 let client = await connect(frame, ORIGIN, eventhandler);
