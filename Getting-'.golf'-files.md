@@ -8,7 +8,7 @@ During beta the the '.golf' file format is likely to change, as such saving the 
 
 ## Endpoint
 
-The endpoint for the AI-NC API is currently:
+The only endpoint for the AI-NC API is currently:
 
 ```
 POST https://api.ai-nc.com/step
