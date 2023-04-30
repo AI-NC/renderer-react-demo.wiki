@@ -5,7 +5,7 @@ Commands are used to allow for control of the renderer from the surrounding appl
 // TODO
 ```
 
-_Although this snippet does not include it it is recommended to wait for the renderer to emit a **[Renderer Loaded](https://github.com/AI-NC/renderer-react-demo/wiki/Getting-'.golf'-files)** event before sending any commands_
+_Although this snippet does not include it it is recommended to wait for the renderer to emit a **[Renderer Loaded](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Events#onmodelloaded)** event before sending any commands_
 
 ## The currently supported commands are:
 
