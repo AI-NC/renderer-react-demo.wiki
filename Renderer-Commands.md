@@ -5,7 +5,7 @@ Commands are used to allow for control of the renderer from the surrounding appl
 // TODO
 ```
 
-_Although this snippet does not include it it is recommended to wait for the renderer to emit a **[Renderer Loaded](https://github.com/AI-NC/web-renderer/wiki/Renderer-Events#renderer-loaded-event-renderer_loaded-data-undefined)** event before sending any commands_
+_Although this snippet does not include it it is recommended to wait for the renderer to emit a **[Renderer Loaded](https://github.com/AI-NC/renderer-react-demo/wiki/Getting-'.golf'-files)** event before sending any commands_
 
 ## The currently supported commands are:
 
@@ -15,7 +15,7 @@ Load a .golf file from raw bytes. This command will unload the previously loaded
 
 The file must be passed in as a Uint8Array containing the raw bytes of the model. Depending on the package being used for API requests this may require an option to be set to prevent JS turning the body into a string. For example, for Axios, the config option responseType must be set to 'arraybuffer'.
 
-.golf files can be created by sending step files to the [AI-NC API](https://github.com/AI-NC/web-renderer/wiki/Getting-.golf-Files).
+.golf files can be created by sending step files to the [AI-NC API](https://github.com/AI-NC/renderer-react-demo/wiki/Getting-'.golf'-files).
 
 ### `focus(ids: [String]): void`
 
