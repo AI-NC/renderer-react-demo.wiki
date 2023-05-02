@@ -22,7 +22,7 @@ The request to the AI-NC API should be a POST request with the following compone
 
 | Header Name | Required | Type | Description |
 |-------------|----------|------|-------------|
-| `ainc-api-token` | Yes | String | User's authentication token |
+| `Authorization` | Yes | String | User's authentication token |
 
 ### Request Body
 
