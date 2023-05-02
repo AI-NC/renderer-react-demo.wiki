@@ -18,6 +18,14 @@ render(): ReactNode {
 }
 ```
 
+### Using a script element
+
+You can simply import the module to your entire project using a script element in your HTML.
+
+```html
+<script src="https://cdn.ai-nc.com/renderer/client.js" type="module"></script>
+```
+
 ### As a dynamic import
 This is a little more cumbersome but may be necessary if your framework does not support the method above.
 
