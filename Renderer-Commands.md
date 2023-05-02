@@ -1,23 +1,25 @@
 # Commands
-Commands are used to allow for control of the renderer from the surrounding application. They are called on the `GolfRenderer` object, for example:
+Commands are used to allow for control of the renderer from the surrounding application. They are called on the `<golf-renderer>` DOM element so you will need a reference to it.
+
+All the commands are under the HTMLElement.commands, for example to load a model:
 
 ```typescript
-// TODO
+rendererRef.commands.load(model)
 ```
 
 _Although this snippet does not include it it is recommended to wait for the renderer to emit a **[Renderer Loaded](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Events#onmodelloaded)** event before sending any commands_
 
 ## The currently supported commands are:
 
-### `load(golf: Uint8Array): void`
+### `commands.load(golf: ArrayBuffer): void`
 
 Load a .golf file from raw bytes. This command will unload the previously loaded model.
 
-The file must be passed in as a Uint8Array containing the raw bytes of the model. Depending on the package being used for API requests this may require an option to be set to prevent JS turning the body into a string. For example, for Axios, the config option responseType must be set to 'arraybuffer'.
+The file must be passed in as a ArrayBuffer containing the raw bytes of the model. Depending on the package being used for API requests this may require an option to be set to prevent JS turning the body into a string. For example, for Axios, the config option responseType must be set to 'arraybuffer'.
 
 .golf files can be created by sending step files to the [AI-NC API](https://github.com/AI-NC/renderer-react-demo/wiki/Getting-'.golf'-files).
 
-### `focus(ids: [String]): void`
+### `commands.focus(ids: [String]): void`
 
 Focus the provided faces and edges.
 
@@ -27,7 +29,7 @@ Sending a focus event with an empty vector will clear all focus and identify eve
 
 The ID of faces and edges are emitted by 'on_select' events when a user interacts with the model.
 
-### `identify(ids: [String]): void`
+### `commands.identify(ids: [String]): void`
 
 Highlight the provided faces and edges.
 
@@ -36,7 +38,3 @@ Identify is a weaker highlight than focus. It applies a lower opacity to other f
 Sending an Identify event with an empty vector will clear all identify events.
 
 The ID of faces and edges are emitted by 'on_select' events when a user interacts with the model.
-
-### `close(): void`
-
-The close function **MUST** be called when the canvas element the renderer is drawing to is unloaded. Otherwise the renderer will crash and cannot be relaunched without refreshing the window.
