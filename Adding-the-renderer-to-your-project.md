@@ -4,49 +4,33 @@ The AI-NC renderer is provided via CDN so you can directly import it into your p
 There are lot of different ways of working with a CDN package depending on your app and environment
 
 ### As a direct import:
-Most modern frameworks will support html imports without too much stress (you will need a @ts-ignore in typescript)
+Most modern frameworks will support html imports without too much stress (you will need a @ts-ignore in typescript). For example in react:
 
 ```typescript
-import { GolfRendererClient } from "TODO: URL HERE";
+import "TODO: URL HERE";
 
 // .....
 
-let client = new GolfRendererClient(...);
+render(): ReactNode {
+  return (
+    <golf-renderer style={{ width: "100%", height: "100%" }} ref={this.renderer}></golf-renderer>
+  );
+}
 ```
 
 ### As a dynamic import
 This is a little more cumbersome but may be necessary if your framework does not support the method above.
 
 ```typescript
-let AincClient = await require("TODO: URL HERE");
-
-let client = new AincClient.GolfRendererClient(...);
+await require("TODO: URL HERE");
 ```
 
-## Creating a client
+## Creating a renderer element
 
-To initialise a new renderer, create a new `GolfRendererClient` object:
-
-```typescript
-let client = new GolfRendererClient(iframe, handler, debug);
-```
-
-### iframe: `HTMLIFrameElement`
-
-The first argument is the dom element of the IFrame that is targeting `Other URL here`:
+Once you have imported the package you can use the `<golf-renderer>` tag to create the renderer. Internally this tag will create an Iframe, and set up some systems to allow you to communicate back and forward with the renderer. You can use styles and classes to make style this element to your liking, and you will want to create a `ref` or give it an ID so that you can get the renderer DOM element to call methods on.
 
 ```html
-<iframe style={{ width: "100%", height: "100%" }} frameBorder="0" src="http://localhost:8000/"></iframe>
+<golf-renderer style="{ width: "100%", height: "100%" }" id="renderer" ></golf-renderer>
 ```
 
-**NOTE:** the source url of the iframe is different from the source of the client module.
-
-### handler `EventHandler`
-
-A JavaScript object that will recieve any events originating from the renderer. See [Renderer Events for more info on the requirements of this object](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Events).
-
-### debug `boolean`
-
-Should the renderer print debug info. Highly recommended in development.
-
-
+You can then use your reference to the DOM element to control the renderer with [Commands](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Commands) or create listeners that will update your App when various [Events](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Events) occur.
