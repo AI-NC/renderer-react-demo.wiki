@@ -1,4 +1,4 @@
-The AI-NC renderer is provided via CDN so you can directly import it into your project. It is hosted on `TODO: URL HERE`
+The AI-NC renderer is provided via CDN so you can directly import it into your project. It is hosted on `https://dtqafu4bm2a4z.cloudfront.net/client.js`
 
 ## Different methods of importing
 There are lot of different ways of working with a CDN package depending on your app and environment
@@ -7,7 +7,7 @@ There are lot of different ways of working with a CDN package depending on your 
 Most modern frameworks will support html imports without too much stress (you will need a @ts-ignore in typescript). For example in react:
 
 ```typescript
-import "TODO: URL HERE";
+import "https://dtqafu4bm2a4z.cloudfront.net/client.js";
 
 // .....
 
@@ -22,7 +22,7 @@ render(): ReactNode {
 This is a little more cumbersome but may be necessary if your framework does not support the method above.
 
 ```typescript
-await require("TODO: URL HERE");
+await require("https://dtqafu4bm2a4z.cloudfront.net/client.js");
 ```
 
 ## Creating a renderer element
