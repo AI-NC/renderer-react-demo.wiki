@@ -63,9 +63,9 @@ This is an example of using Typescript and the axios library generate a .golf fi
  */
 async get_golf(buffer: ArrayBuffer): Promise<ArrayBuffer> {
 
-  let response = await axios.post(API_ADDRESS, buffer, { responseType: 'blob', headers: { "ainc-api-token": API_KEY } });
+  let response = await axios.post(API_ADDRESS, buffer, { responseType: 'arraybuffer', headers: { "ainc-api-token": API_KEY } });
 
-  return await response.data.arrayBuffer();
+  return await response.data;
 }
 ```
 
