@@ -63,12 +63,12 @@ This is an example of using Typescript and the axios library generate a .golf fi
  */
 async get_golf(buffer: ArrayBuffer): Promise<ArrayBuffer> {
 
-  let response = await axios.post(API_ADDRESS, buffer, { responseType: 'arraybuffer', headers: { "ainc-api-token": API_KEY } });
+  let response = await axios.post(API_ADDRESS, buffer, { responseType: 'arraybuffer', headers: { "Authorization": API_KEY } });
 
   return await response.data;
 }
 ```
 
-The key points to note are that some JS/TS request handlers will need you to specify that your response body is bytes. Otherwise they will convert it into a string and corrupt the file. This is what the `{ responseType: 'blob' }` is telling axios.
+The key points to note are that some JS/TS request handlers will need you to specify that your response body is bytes. Otherwise they will convert it into a string and corrupt the file. This is what the `{ responseType: 'arraybuffer' }` is telling axios.
 
 Also as per the comment this API request should not be done on a public front end, as it will expose your API key.
