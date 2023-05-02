@@ -33,4 +33,4 @@ Once you have imported the package you can use the `<golf-renderer>` tag to crea
 <golf-renderer style="{ width: "100%", height: "100%" }" id="renderer" ></golf-renderer>
 ```
 
-You can then use your reference to the DOM element to control the renderer with [Commands](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Commands) or create listeners that will update your App when various [Events](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Events) occur.
+You can then use your reference to the DOM element to control the renderer with [Commands](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Commands) or create listeners that will update your app when various [Events](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Events) occur.
