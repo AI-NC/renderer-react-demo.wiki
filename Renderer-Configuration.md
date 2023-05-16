@@ -10,30 +10,34 @@ Various elements of the renderer can be configured to fit better with your websi
 
 ## Colours:
 
-### `bgcolor: [number, number, number]` - default `[255, 255, 255]`
+### `base_color: [number, number, number]` - default `[255, 255, 255]`
 
 What is the primary colour of the background
 
-### `modelcolor: [number, number, number]` - default `[255, 255, 255]`
+### `gradient_color: [number, number, number]` - default `[255, 255, 255]`
+
+What is the secondary colour of the background
+
+### `model_color: [number, number, number]` - default `[255, 255, 255]`
 
 What is the primary colour of the model
 
 ## Controls:
 
-### `zoomSensitivity: number` - default `1`
+### `zoom_sens: number` - default `1`
 
 The amount each scroll wheel movement zooms the user in or out
 
-### `rotationSensitivity: number` - default `1`
+### `cam_sens: number` - default `1`
 
 The speed at which dragging with right click spins the model
 
 ## UI Elements:
 
-### `watermark: bool` - default `true`
+### `watermark_on: bool` - default `true`
 
 Should an AI-NC watermark be shown in the bottom right.
 
-### `inspection: bool` - default `false`
+### `inspection_on: bool` - default `false`
 
 Should the button to toggle inspection mode be available.
