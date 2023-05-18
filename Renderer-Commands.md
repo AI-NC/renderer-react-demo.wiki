@@ -38,3 +38,8 @@ Identify is a weaker highlight than focus. It applies a lower opacity to other f
 Sending an Identify event with an empty vector will clear all identify events.
 
 The ID of faces and edges are emitted by 'on_select' events when a user interacts with the model.
+
+### `commands.setConfig(config: [Object]): void`
+
+Change the current colour and function config of the renderer. See [the config page](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Configuration) for the allowed fields of the config option and their effects.
+
