@@ -43,3 +43,5 @@ The ID of faces and edges are emitted by 'on_select' events when a user interact
 
 Change the current colour and function config of the renderer. See [the config page](https://github.com/AI-NC/renderer-react-demo/wiki/Renderer-Configuration) for the allowed fields of the config option and their effects.
 
+_It is recommended to use the `renderer-config` HTML attribute rather than this command_
+
