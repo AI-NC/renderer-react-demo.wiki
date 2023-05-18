@@ -23,7 +23,7 @@ render(): ReactNode {
 
 **NOTE:** The attribute must be stringified, but the setConfig command takes the un-stringified object.
 
-The fields of the config JSON are:
+# The fields of the config JSON are:
 
 ## Colours:
 
