@@ -61,12 +61,19 @@ This is an example of using Typescript and the axios library generate a .golf fi
  * @param buffer A buffer containing the bytes of the .step file to load
  * @returns A ArrayBuffer containing the raw bytes of a .golf file
  */
-async get_golf(buffer: ArrayBuffer): Promise<ArrayBuffer> {
-
-  let response = await axios.post(API_ADDRESS, buffer, { responseType: 'arraybuffer', headers: { "Authorization": API_KEY } });
-
-  return await response.data;
-}
+async process_file(file: File) {
+    this.setState({ file: file });
+    // The AI-NC API expects a form with the type of file, and the file bytes.
+    let formData = new FormData();
+    formData.append("file", file)
+    
+    let response = await axios.post(process.env.REACT_APP_API_ADDRESS as string, formData, {
+      responseType: "arraybuffer",
+      headers: { Authorization: process.env.REACT_APP_API_KEY },
+    });
+    console.log(response);
+    this.renderer.current?.commands.loadGolf(response.data, true);
+  }
 ```
 
 The key points to note are that some JS/TS request handlers will need you to specify that your response body is bytes. Otherwise they will convert it into a string and corrupt the file. This is what the `{ responseType: 'arraybuffer' }` is telling axios.
