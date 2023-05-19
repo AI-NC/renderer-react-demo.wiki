@@ -1,6 +1,6 @@
 # Using the AI-NC API
 
-The AI-NC API provides a way to generate '.golf' files from '.step' files that can be loaded into the AI-NC Web Renderer. This API is currently in beta and has one endpoint that accepts a '.step' file in bytes as the request body, and the user's authentication in the header. The API will then parse the '.step' file and return a '.golf' file that can be loaded into the renderer.
+The AI-NC API provides a way to generate '.golf' files from '.step' files that can be loaded into the AI-NC Web Renderer. This API is currently in beta and has one endpoint that accepts a '.step' or '.stl' file in bytes as the request body, and the user's authentication in the header. The API will then parse the '.step' file and return a '.golf' file that can be loaded into the renderer.
 
 ## Saving '.golf' files
 
