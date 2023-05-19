@@ -62,3 +62,9 @@ Should an AI-NC watermark be shown in the bottom right.
 ### `inspection_on: bool` - default `false`
 
 Should the button to toggle inspection mode be available.
+
+## Rendering:
+
+### `enable_variable_resolution: bool` - default `true`
+
+If set to true when loading a new model the renderer will first load a low resolution model, while computing a higher resolution one in the background, which it will load in when ready. If set to false the renderer will just load a medium resolution model.
