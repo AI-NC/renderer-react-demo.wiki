@@ -26,7 +26,7 @@ The request to the AI-NC API should be a POST request with the following compone
 
 ### Request Body
 
-The request body should contain the binary data of the '.step' file.
+The request body be a form containing the file to parse. Uploading the file in a form rather than as raw bytes allows the API to detect the file type and parse both `.stl` and `.step` files on the same endpoint.
 
 ## Response
 
