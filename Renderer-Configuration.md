@@ -1,4 +1,4 @@
-# UI Configuration [WIP]
+# UI Configuration
 
 Various elements of the renderer can be configured to fit better with your website and application. A config JSON can be sent to the renderer using the `setConfig` command, or stringified and set as an HTML attribute on the `<golf-renderer>` element.
 
