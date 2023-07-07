@@ -1,6 +1,6 @@
 # Using the AI-NC API
 
-The AI-NC API provides a way to generate '.golf' files from '.step' files that can be loaded into the AI-NC Web Renderer. This API is currently in beta and has one endpoint that accepts a '.step' or '.stl' file in bytes as the request body, and the user's authentication in the header. The API will then parse the '.step' file and return a '.golf' file that can be loaded into the renderer.
+The AI-NC API provides a way to generate '.golf' files from '.step' or '.stl' files that can be loaded into the AI-NC Web Renderer. This API is currently in beta and has one endpoint that accepts a '.step' or '.stl' file in bytes as the request body, and the user's authentication in the header. The API will then parse the '.step' or '.stl' file and return a '.golf' file that can be loaded into the renderer.
 
 ## Saving '.golf' files
 
@@ -58,7 +58,7 @@ This is an example of using Typescript and the axios library generate a .golf fi
  * 
  * **DO NOT DO THIS IN A FRONT END APPLICATION**, it will expose your API key to anyone using your website
  * 
- * @param buffer A buffer containing the bytes of the .step file to load
+ * @param buffer A buffer containing the bytes of the .step or .stl file to load
  * @returns A ArrayBuffer containing the raw bytes of a .golf file
  */
 async process_file(file: File) {
